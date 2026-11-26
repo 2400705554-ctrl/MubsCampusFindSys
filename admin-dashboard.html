@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Document metadata and stylesheet -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MUBS CampusFind helps students report and find lost belongings.">
+  <title>CampusFind | Lost &amp; Found</title>
+  <link rel="stylesheet" href="admin-dashboard.css?v=review-flow-19">
+  <link rel="stylesheet" href="shared-ui.css?v=review-flow-27">
+  <script src="github-pages-state.js"></script>
+</head>
+<body>
+  <!-- Header: logo and brand -->
+  <header class="site-header">
+    <div class="brand"><span class="brand-icon">CF</span><span>CampusFind</span><small>Makerere University<br>Business School</small></div>
+    <!-- Main navigation -->
+    <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation"><span aria-hidden="true">☰</span></button>
+    <nav id="main-navigation" aria-label="Main navigation">
+      <div class="mobile-nav-header">CAMPUSFIND</div>
+      <div class="nav-set" id="student-nav">
+        <a class="nav-link" href="overview.html" data-page="home">Overview</a>
+        <a class="nav-link" href="browse.html" data-page="browse">Browse listings</a>
+        <a class="nav-link" href="report-lost.html" data-page="lost">Report lost</a>
+        <a class="nav-link" href="report-found.html" data-page="found">Report found</a>
+        <a class="nav-link" href="claims.html" data-page="claims">Claims &amp; alerts <span class="notification-dot" id="notification-dot"></span></a>
+      </div>
+      <div class="nav-set" id="admin-nav" hidden>
+        <a class="nav-link active" href="admin-dashboard.html" data-page="admin-dashboard">Dashboard</a>
+        <a class="nav-link" href="claims.html" data-page="claims">Claim Review</a>
+        <a class="nav-link" href="browse.html" data-page="browse">Browse Items</a>
+        <a class="nav-link" href="admin-manage.html" data-page="admin-manage">Manage &amp; Reports</a>
+      </div>
+      <button class="mobile-nav-action" id="mobile-switch-account" type="button"><span aria-hidden="true">♙</span> Switch or Register Account</button>
+    </nav>
+    <!-- Notification panel -->
+    <div class="notifications">
+      <button class="notification-button" id="notification-button" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notification-panel">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg>
+        <span class="notification-count" id="notification-count" hidden></span>
+      </button>
+      <section class="notification-panel" id="notification-panel" aria-label="Notifications" hidden>
+        <div class="notification-panel-heading"><strong>Notifications</strong><button type="button" id="mark-notifications-read">Mark all as read</button></div>
+        <div class="notification-list" id="notification-list"></div>
+      </section>
+    </div>
+    <!-- Theme and account controls -->
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span> <span id="theme-label">Dark</span></button>
+    <div class="account">
+      <button class="account-button" id="account-button" type="button" aria-label="Open profile menu" aria-expanded="false" aria-controls="account-menu"><span class="avatar" id="user-avatar">G</span></button>
+      <div class="account-menu" id="account-menu" hidden>
+        <div class="account-summary">
+          <strong id="account-name">Guest</strong>
+          <span id="account-email"></span>
+          <small class="account-role"><span class="role-indicator" aria-hidden="true"></span>Role: <strong id="account-role">Student</strong></small>
+          <small id="account-affiliation">CAMPUSFIND</small>
+        </div>
+        <button class="account-menu-action" id="switch-account" type="button"><span aria-hidden="true">♙</span> Switch or Register Account</button>
+        <button class="account-menu-action sign-out-action" id="sign-out" type="button"><span aria-hidden="true">⇥</span> Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Admin dashboard -->
+    <section class="page admin-dashboard active" id="admin-dashboard">
+      <div class="admin-heading">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true">♢</span> Screen 9 · Administrative Command Dashboard</p>
+          <h1>Student Affairs &amp; Security Management</h1>
+          <p id="admin-welcome">Logged in as staff</p>
+        </div>
+        <div class="admin-toolbar">
+          <div class="admin-period" role="group" aria-label="Dashboard date range">
+            <button type="button" class="active" data-admin-range="semester">Current Semester</button>
+            <button type="button" data-admin-range="30days">Past 30 Days</button>
+          </div>
+          <button type="button" class="button dark" id="generate-admin-report">▤ &nbsp; Generate Reports</button>
+        </div>
+      </div>
+      <section class="admin-stats" aria-label="Campus recovery statistics">
+        <article class="admin-stat"><div><span>Recovery Rate</span><strong class="stat-icon recovery-icon" aria-hidden="true">↗</strong></div><strong id="admin-recovery-rate">0%</strong><small id="admin-recovery-detail"></small></article>
+        <article class="admin-stat"><div><span>Claims Awaiting Review</span><strong class="stat-icon pending-icon" aria-hidden="true">◷</strong></div><strong id="admin-pending-claims">0</strong><small>Requires ownership verification</small></article>
+        <article class="admin-stat"><div><span>Avg. Recovery Time</span><strong class="stat-icon time-icon" aria-hidden="true">◷</strong></div><strong><span id="admin-recovery-time">—</span> <small>Days</small></strong><small>From claim submission to handover</small></article>
+        <article class="admin-stat"><div><span>Active Repository</span><strong class="stat-icon repository-icon" aria-hidden="true">♙</strong></div><strong id="admin-repository-count">0</strong><small id="admin-repository-detail"></small></article>
+      </section>
+      <section class="category-summary-section admin-category-summary-section" aria-labelledby="admin-category-heading">
+        <div class="section-heading"><div><h2 id="admin-category-heading">Most reported item categories</h2></div></div>
+        <div class="category-summary" id="admin-category-summary"></div>
+      </section>
+      <section class="admin-panel admin-claim-panel">
+        <div class="admin-panel-heading">
+          <div><h2>Ownership Claims Waiting for Verification Review</h2><p>Compare claimant answers with held-back item markers before authorizing handovers.</p></div>
+          <button type="button" class="admin-text-link" data-page="claims" data-admin-tab="claims">View All Claims &nbsp;→</button>
+        </div>
+        <div id="admin-pending-list"></div>
+      </section>
+      <div class="admin-lower-grid">
+        <section class="admin-panel hotspot-panel">
+          <div class="admin-panel-heading compact"><h2>Campus Loss &amp; Found Hotspots</h2><span>MUBS Kampala</span></div>
+          <div id="admin-hotspots"></div>
+        </section>
+        <section class="admin-panel module-panel">
+          <h2>Administrative Modules</h2>
+          <button class="admin-module-link" type="button" data-page="claims" data-admin-tab="claims"><strong>Screen 10: Claim Review Pipeline</strong><span>Deep-dive side-by-side comparison between claimant answers and held-back secrets.</span><b aria-hidden="true">→</b></button>
+          <button class="admin-module-link" type="button" data-page="admin-manage"><strong>Screen 11: Manage Posts &amp; User Accounts</strong><span>Review campus listings and inspect registered student and staff accounts.</span><b aria-hidden="true">→</b></button>
+          <button class="admin-module-link" type="button" data-page="browse"><strong>Campus Directory Oversight</strong><span>Filter, search, or inspect all live lost and found records.</span><b aria-hidden="true">→</b></button>
+        </section>
+      </div>
+    </section>
+
+    <!-- Overview page -->
+    <section class="page" id="home">
+      <!-- Overview hero and campus search -->
+      <div class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Official campus portal · Makerere University Business School</p>
+          <h1>Reconnecting MUBS students with lost belongings.</h1>
+          <p>Report what you lost or found across campus, receive potential match alerts, and claim items through a safer handover process.</p>
+          <form class="hero-search" id="home-search"><label class="sr-only" for="home-query">Search campus items</label><input id="home-query" type="search" placeholder="Search lost items (e.g. Samsung phone, ID card)"><button class="button" type="submit">Search campus →</button></form>
+        </div>
+      </div>
+      <section class="match-banner" id="home-match" hidden></section>
+      <aside class="item-retention-note" aria-label="Lost and found item retention policy">
+        <strong>Lost &amp; Found notice</strong>
+        <p>Lost and found items will be announced in this system for one semester. After that, unclaimed items will be transferred to the Campus Store for safekeeping. Items that remain unclaimed for two years will be donated or otherwise given out.</p>
+      </aside>
+      <section class="quick-actions">
+        <article class="action-card"><span class="action-icon">＋</span><h2>I lost something on campus</h2><p>Share details of your lost phone, wallet, ID card, or other item. Campus staff review each report before it appears in the directory.</p><div class="card-bottom"><span>Private details stay private</span><button class="button" data-page="lost">Report lost item →</button></div></article>
+        <article class="action-card"><span class="action-icon green">✓</span><h2>I found an unattended item</h2><p>Help return an item to its owner. Campus staff will review it before posting; they can show the submitted photo or an item icon.</p><div class="card-bottom"><span>Safe custody &amp; verification</span><button class="button dark" data-page="found">Report found item →</button></div></article>
+      </section>
+      <!-- Overview: campus activity statistics -->
+      <section class="section">
+        <div class="section-heading"><div><h2>Your campus activity</h2><p id="activity-owner">Sign in to view your activity</p></div><button class="text-button" data-page="claims">View all activity →</button></div>
+        <div class="stats"><article><span>My open lost reports</span><strong id="lost-count">0</strong><small>Scanned for possible matches</small></article><article><span>Submitted claims</span><strong id="claim-count">0</strong><small>Claims awaiting review</small></article><article><span>Items recovered</span><strong id="recovered-count">0</strong><small>Successfully reunited</small></article></div>
+      </section>
+      <!-- Overview: item category summary -->
+      <section class="section category-summary-section" aria-labelledby="student-category-heading">
+        <div class="section-heading"><div><h2 id="student-category-heading">Most reported item categories</h2><p>Popular categories from published student reports.</p></div></div>
+        <div class="category-summary" id="student-category-summary"></div>
+      </section>
+      <!-- Overview: newest found items -->
+      <section class="section">
+        <div class="section-heading"><div><h2>Newest found items on campus</h2><p>Recently turned in across MUBS halls and libraries.</p></div><button class="text-button" data-page="browse">Browse full directory →</button></div>
+        <div class="item-grid" id="home-items"></div>
+      </section>
+      <aside class="safety-note"><strong>MUBS Security handover protocol</strong><div><p><b>1. Secure reporting</b><br>Unique marks are kept private to help prevent false claims.</p><p><b>2. Ownership verification</b><br>Claimants answer private questions before a handover is approved.</p><p><b>3. Supervised handover</b><br>Meet at a designated Security desk or the Dean of Students office.</p></div></aside>
+    </section>
+
+    <!-- Browse lost and found directory -->
+    <section class="page" id="browse">
+      <div class="section-heading page-heading"><div><p class="eyebrow">MUBS campus directory</p><h1>Browse Lost &amp; Found Directory</h1><p>Search reports from MUBS campus halls and grounds.</p></div><div class="view-toggle"><button class="active" data-view="grid">▦ Grid</button><button data-view="table">▤ Table</button></div></div>
+      <div class="filters">
+        <label class="search-filter">Search<input id="search" type="search" placeholder="Search by item, model, colour, or report ID"></label>
+        <label>Category<select id="category-filter"><option value="">All categories</option><option>Phone</option><option>Laptop</option><option>ID Card</option><option>Wallet</option><option>Keys</option><option>Bag</option><option>Books &amp; Stationery</option><option>Other</option></select></label>
+        <label>Campus location<input id="location-filter" type="search" list="campus-locations" placeholder="All campus locations"></label>
+        <label>Report type<select id="type-filter"><option value="">All items</option><option value="Found">Found</option><option value="Lost">Lost</option></select></label>
+      </div>
+      <p class="results-count" id="results-count"></p>
+      <div class="item-grid" id="all-items"></div>
+      <div class="table-wrap" id="table-wrap" hidden></div>
+    </section>
+
+    <!-- Report lost item form -->
+    <section class="page" id="lost">
+      <div class="form-wrap"><a class="back-link" href="#home" data-page="home">← Back to overview</a><p class="eyebrow">Screen 3 · Form FR2</p><h1>Report a Lost Item</h1><p class="intro">Provide accurate details. Search campus locations or type a location if it is not listed.</p>
+        <form class="report-form" id="lost-form">
+          <div class="info-strip">ⓘ Start typing to search campus locations, or enter a location that is not listed. Your report goes to campus staff for a security review before it is published.</div>
+          <div class="reporter"><div><span>Student reporter</span><strong class="form-user-name"></strong></div><div><span>Registration number</span><strong class="form-user-detail"></strong></div><div><span>WhatsApp (protected)</span><strong class="form-user-phone"></strong></div></div>
+          <div class="form-grid">
+            <label>Item category <span>*</span><select name="category" required><option>Phone</option><option>Laptop</option><option>ID Card</option><option>Wallet</option><option>Keys</option><option>Bag</option><option>Books &amp; Stationery</option><option>Other</option></select></label>
+            <label>Campus location where lost <span>*</span><input name="location" type="search" required list="campus-locations" class="location-options" placeholder="Search or type a location"></label>
+            <label>Brand, model &amp; item title <span>*</span><input name="name" required placeholder="e.g. Samsung Galaxy A54 5G"></label>
+            <label>Colour <span>*</span><input name="colour" required placeholder="e.g. Dark navy blue, silver"></label>
+            <label>Date last seen <span>*</span><input name="date" type="date" required></label>
+            <label class="wide">Detailed description <span>*</span><textarea name="description" rows="4" required placeholder="Where and when did you last have the item?"></textarea></label>
+            <label class="wide">Unique marks, stickers, or identifiers <textarea name="secret" rows="2" placeholder="Only used to verify ownership. This is hidden from the public."></textarea><small>This information is private and will not appear in the listing.</small></label>
+            <label class="wide">Reference photo (optional)<input name="photo" type="file" accept="image/*"><img class="photo-preview" alt="Photo preview" hidden></label>
+          </div>
+          <div class="form-actions"><button type="button" class="button outline" data-page="home">Cancel</button><button class="button" type="submit">Submit Lost Item Report</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Report found item form -->
+    <section class="page" id="found">
+      <div class="form-wrap"><a class="back-link" href="#home" data-page="home">← Back to overview</a><p class="eyebrow">Screen 4 · Form FR3</p><h1>Report a Found Item</h1><p class="intro">Help return an unattended item. Keep identifying marks secret so the real owner can verify it.</p>
+        <form class="report-form" id="found-form">
+          <div class="info-strip">ⓘ Your found-item report goes to campus staff for a security review before it is published. A photo is optional; staff may represent it with an item icon instead.</div>
+          <div class="reporter"><div><span>Finder</span><strong class="form-user-name"></strong></div><div><span>Affiliation</span><strong class="form-user-detail"></strong></div><div><span>WhatsApp (protected)</span><strong class="form-user-phone"></strong></div></div>
+          <div class="form-grid">
+            <label>Item category <span>*</span><select name="category" required><option>Phone</option><option>Laptop</option><option>ID Card</option><option>Wallet</option><option>Keys</option><option>Bag</option><option>Books &amp; Stationery</option><option>Other</option></select></label>
+            <label>Campus location where found <span>*</span><input name="location" type="search" required list="campus-locations" class="location-options" placeholder="Search or type a location"></label>
+            <label>Item brand &amp; model / name <span>*</span><input name="name" required placeholder="e.g. Samsung Galaxy A54 5G"></label>
+            <label>Colour <span>*</span><input name="colour" required placeholder="e.g. Dark navy blue"></label>
+            <label>Date item was found <span>*</span><input name="date" type="date" required></label>
+            <label class="wide">Item photograph (optional)<input name="photo" type="file" accept="image/*"><small>A clear photo helps owners recognise the item. Max 2 MB. Staff choose whether it is shown or replaced by an icon.</small><img class="photo-preview" alt="Photo preview" hidden></label>
+            <label class="wide">Description <span>*</span><textarea name="description" rows="3" required placeholder="Describe where you found it, without sharing secret marks."></textarea></label>
+            <label class="wide">Where is the item currently kept? <span>*</span><select name="collection" required><option value="">Choose a safe collection point</option><option>MUBS Security Central Post (Main Gate desk)</option><option>Dean of Students office</option><option>With me temporarily — arrange handover with Security</option></select></label>
+            <div class="secret-box wide"><strong>🔒 Confidential verification markers</strong><p>Record a detail only the true owner would know. This is hidden from the public listing.</p><textarea name="secret" rows="3" placeholder="e.g. A scratch on the right corner or a sticker inside the case"></textarea></div>
+          </div>
+          <div class="form-actions"><button type="button" class="button outline" data-page="home">Cancel</button><button class="button dark" type="submit">Submit for Staff Review</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Claims, alerts, and reports -->
+    <section class="page" id="claims">
+      <a class="admin-back-link" href="#admin-dashboard" data-page="admin-dashboard">← &nbsp;Back to Admin Dashboard</a>
+      <div class="section-heading page-heading"><div><p class="eyebrow" id="claims-eyebrow">Student dashboard</p><h1 id="claims-title">Notifications &amp; My Claims</h1><p id="claims-description">Match alerts and status updates for your ownership claims.</p></div><button class="button outline" id="read-alerts">Mark all alerts as read</button></div>
+      <div class="tabs"><button class="tab active" data-tab="matches">♧ Match Alerts <span id="match-count"></span></button><button class="tab" data-tab="claims">♢ My Claims <span id="my-claims-count"></span></button><button class="tab" data-tab="lost">My Reports <span id="my-reports-count"></span></button></div>
+      <div class="admin-claim-filters" id="admin-claim-filters" role="group" aria-label="Filter claims by status" hidden>
+        <button type="button" class="active" data-claim-filter="all">All Claims (<span data-claim-count="all">0</span>)</button>
+        <button type="button" data-claim-filter="Pending">Pending (<span data-claim-count="Pending">0</span>)</button>
+        <button type="button" data-claim-filter="Approved">Approved (<span data-claim-count="Approved">0</span>)</button>
+        <button type="button" data-claim-filter="Rejected">Rejected (<span data-claim-count="Rejected">0</span>)</button>
+      </div>
+      <div id="claims-content"></div>
+    </section>
+
+    <!-- Admin management and reports -->
+    <section class="page" id="admin-manage">
+      <a class="admin-back-link" href="#admin-dashboard" data-page="admin-dashboard">← &nbsp;Back to Admin Dashboard</a>
+      <div class="manage-heading">
+        <div><p class="eyebrow"><span aria-hidden="true">♢</span> Screen 11 · Administrative System Governance</p><h1>Manage Posts, User Accounts &amp; Reports</h1><p>Moderate campus listings, enforce student account compliance, and generate official recovery audits.</p></div>
+        <div class="manage-tabs" role="tablist" aria-label="Administration sections">
+          <button type="button" class="active" role="tab" aria-selected="true" aria-controls="manage-posts-panel" data-manage-tab="posts">Post Moderation (<span id="admin-item-count">0</span>)</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="manage-users-panel" data-manage-tab="users">User Accounts (<span id="admin-user-count">0</span>)</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="manage-reports-panel" data-manage-tab="reports">Summary Reports (FR10)</button>
+        </div>
+      </div>
+      <section class="manage-panel" id="manage-posts-panel" role="tabpanel">
+        <div class="manage-listing-toolbar">
+          <p>Review and edit new reports before publishing. The original student submission remains available to staff.</p>
+          <div class="manage-listing-controls">
+            <label class="manage-item-search">
+              <span class="sr-only">Search listings</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="admin-item-search" type="search" placeholder="Search item, ID, location, or reporter">
+            </label>
+            <div class="manage-listing-filters" role="group" aria-label="Filter listings">
+              <button type="button" class="active" data-manage-filter="all">All</button>
+              <button type="button" data-manage-filter="Found">Found Items</button>
+              <button type="button" data-manage-filter="Lost">Lost Reports</button>
+            </div>
+          </div>
+        </div>
+        <div class="manage-table-wrap" id="admin-moderation-table"></div>
+      </section>
+      <section class="manage-panel" id="manage-users-panel" role="tabpanel" hidden>
+        <div class="manage-section-intro"><div><h2>Registered User Accounts</h2><p>Review account roles and suspend or restore access when needed.</p></div><button type="button" class="button dark" id="register-staff-account">＋ Register Staff/Admin</button></div>
+        <div class="manage-table-wrap" id="admin-users-table"></div>
+      </section>
+      <section class="manage-panel" id="manage-reports-panel" role="tabpanel" hidden>
+        <div class="audit-controls">
+          <div><h2>Generate Recovery Rate Summary Report</h2><p>Requirement FR10: Produce official administrative audit report of reported and recovered items.</p></div>
+          <div class="audit-control-actions">
+            <label class="sr-only" for="audit-period">Report period</label>
+            <select id="audit-period">
+              <option value="semester-1">Semester 1 2026/2027</option>
+              <option value="semester-2">Semester 2 2025/2026</option>
+              <option value="academic-year">Annual Academic Year 2025/2026</option>
+              <option value="past-30-days">Past 30 Days</option>
+            </select>
+            <button type="button" class="button audit-compile" id="compile-audit">Compile Report</button>
+          </div>
+        </div>
+        <article class="recovery-audit" id="recovery-audit" aria-live="polite"></article>
+        <button type="button" class="button dark fr10-download" id="generate-manage-report">▤ &nbsp; Download Audit CSV</button>
+      </section>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer><span><strong>MUBS CampusFind</strong> · Makerere University Business School · Plot 21A Port Bell Road, Nakawa, Kampala</span><span>Secure campus reports · Student Affairs &amp; Security</span></footer>
+  <!-- Toast notifications and modal -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal" hidden></div>
+  <!-- Application script -->
+  <script src="app-core.js?v=guest-preview-1"></script>
+  <script src="notifications.js?v=page-split-2"></script>
+  <script src="overview.js?v=page-split-1"></script>
+  <script src="browse.js?v=page-split-1"></script>
+  <script src="report-forms.js?v=guest-preview-1"></script>
+  <script src="report-lost.js?v=page-split-1"></script>
+  <script src="report-found.js?v=page-split-1"></script>
+  <script src="claims.js?v=admin-claim-layout-2"></script>
+  <script src="admin-dashboard.js?v=page-split-1"></script>
+  <script src="admin-manage.js?v=page-split-2"></script>
+  <script src="modals.js?v=guest-preview-1"></script>
+  <script src="app-events.js?v=page-split-4"></script>
+  <script src="app-init.js?v=guest-preview-1"></script>
+</body>
+</html>
